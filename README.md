@@ -15,7 +15,10 @@ No hace falta tocar `index.html`.
 | `datos.js`    | Los datos que cambian día a día                |
 | `logo.jpg`    | Logo principal                                 |
 | `favicon.png` | Ícono de la pestaña del navegador              |
-| `wirleys.jpg` | Foto de la sección «Sobre La Manada W»         |
+| `img/`        | Foto de Wirleys y comprobantes de ganadores    |
+
+Las carpetas `clientes/` y `Dueña/` son material original y **no se suben** (están en `.gitignore`),
+porque algunas capturas muestran el celular de los ganadores.
 
 ## Publicar con GitHub Pages
 
