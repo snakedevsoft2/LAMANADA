@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · La Manada W</title>
+<meta name="theme-color" content="#070605">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --bg:#070605;--surface:#100e0c;--line:rgba(201,164,92,.18);--line-2:rgba(201,164,92,.42);
+  --gold:#c9a45c;--gold-soft:#e2cb96;--text:#ece6da;--muted:#8e877b;
+  --serif:'Cinzel','Times New Roman',serif;--sans:'Montserrat',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:300 15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:110px}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:1px solid var(--gold-soft);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.label{font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);border-radius:2px;background:transparent;color:var(--gold-soft);cursor:pointer}
+.btn-solid{background:var(--gold);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn-sm{min-height:36px;padding:0 14px;font-size:10px;letter-spacing:.16em}
+.link{background:none;border:0;padding:6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer;text-decoration:none}
+.link:hover{color:var(--gold-soft)}
+
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:50%}
+.brand span{font:500 12px/1 var(--serif);letter-spacing:.2em}
+.top nav{display:flex;gap:18px;margin-left:auto}
+
+h1{font:400 clamp(26px,6vw,34px)/1.2 var(--serif);letter-spacing:.05em;margin-top:14px}
+.intro{color:var(--muted);margin-top:10px;max-width:52ch}
+
+/* entrar */
+.login{padding:48px 0}
+.login form{margin-top:30px;display:grid;gap:14px;max-width:440px}
+.login label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.field{width:100%;background:var(--surface);border:1px solid var(--line-2);border-radius:2px;padding:13px 14px;font-size:15px}
+.field:focus{outline:none;border-color:var(--gold)}
+.check{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.check input{accent-color:var(--gold);width:16px;height:16px}
+.help{margin-top:34px;max-width:560px;border:1px solid var(--line);background:var(--surface);padding:16px 18px}
+.help summary{cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.help ol{margin:14px 0 4px 18px;display:grid;gap:8px;font-size:14px;color:#cfc8ba}
+.help b{font-weight:500;color:var(--text)}
+.help a{color:var(--gold-soft)}
+
+.msg{min-height:1.6em;font-size:13.5px;color:var(--muted)}
+.msg.ok{color:#9fd3a0}
+.msg.err{color:#ee9a8a}
+
+/* panel */
+.app{padding:30px 0 20px}
+.app .msg{margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;margin:22px 0 28px;background:var(--line);border:1px solid var(--line)}
+.tab{background:var(--bg);border:0;padding:14px 8px;cursor:pointer;color:var(--muted)}
+.tab b{display:block;font:400 14px/1.3 var(--serif);letter-spacing:.05em}
+.tab small{display:block;margin-top:4px;font-size:11px}
+.tab[aria-selected="true"]{background:#14110d;color:var(--text);box-shadow:inset 0 -2px var(--gold)}
+.tab[aria-selected="true"] small{color:var(--gold-soft)}
+.sorteo h2{font:400 22px/1.25 var(--serif);letter-spacing:.05em}
+.stat{margin-top:6px;font-size:14px;color:var(--muted)}
+.stat b{font-weight:600;color:var(--text)}
+.hint{margin-top:4px;font-size:13px;color:var(--muted)}
+.search{width:100%;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:18px}
+@media (min-width:360px){.grid.g2{grid-template-columns:repeat(10,1fr);gap:5px}}
+.grid.g3{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.n{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:0;border:1px solid rgba(201,164,92,.62);border-radius:4px;background:rgba(201,164,92,.08);font:600 clamp(14px,4vw,18px)/1 var(--sans);font-variant-numeric:tabular-nums;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.n.off{font-weight:500;color:#6b6357;border-color:rgba(255,255,255,.08);background:linear-gradient(to top right,transparent calc(50% - 1.5px),#b8893d calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1.5px)),#0c0b09}
+.n.chg::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#7fd1ff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:2px;border:1px solid rgba(201,164,92,.7);background:rgba(201,164,92,.1);position:relative}
+.legend .l-off{border-color:rgba(255,255,255,.1);background:linear-gradient(to top right,transparent 42%,#b8893d 42% 58%,transparent 58%)}
+.legend .l-chg{border:0;background:none}
+.legend .l-chg::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#7fd1ff}
+.bulk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.share{margin-top:28px;padding:16px;border:1px solid var(--line);background:var(--surface)}
+.share p{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.share-row{display:flex;gap:8px;margin-top:10px}
+.share-row input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);padding:8px 10px;font-size:13px;color:#cfc8ba}
+
+/* barra de guardar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(16,14,12,.97);border-top:1px solid var(--line-2);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.bar p{font-size:13px;color:var(--text);margin-right:auto;line-height:1.35}
+.bar .btn{min-height:44px;padding:0 18px}
+@media (max-width:399px){.bar .btn{padding:0 12px;letter-spacing:.12em}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="favicon.png" alt=""><span>Panel</span></a>
+    <nav>
+      <a class="link" href="./">Ver página</a>
+      <button class="link" id="out" type="button" hidden>Salir</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Entrar -->
+  <section class="login" id="login" hidden>
+    <p class="label">La Manada W</p>
+    <h1>Panel de números</h1>
+    <p class="intro">Aquí tachas los números que ya se apartaron. Al guardar, la página se actualiza sola en 1 o 2 minutos.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="token">Clave de acceso</label>
+      <input class="field" id="token" type="password" placeholder="github_pat_…" required spellcheck="false">
+      <label class="check"><input type="checkbox" id="remember" checked> Recordar en este dispositivo</label>
+      <button class="btn btn-solid" type="submit">Entrar</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+    <details class="help">
+      <summary>¿Cómo saco la clave?</summary>
+      <ol>
+        <li>Entra a GitHub con la cuenta dueña de la página y abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">este enlace</a>.</li>
+        <li>En <b>Token name</b> escribe «Panel La Manada W» y en <b>Expiration</b> elige la fecha que quieras.</li>
+        <li>En <b>Repository access</b> marca <b>Only select repositories</b> y elige <b>LAMANADA</b>.</li>
+        <li>En <b>Permissions → Repository permissions → Contents</b> elige <b>Read and write</b>.</li>
+        <li>Toca <b>Generate token</b>, copia la clave (empieza por <b>github_pat_</b>) y pégala aquí.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- Panel -->
+  <section class="app" id="app" hidden>
+    <p class="label">Panel de números</p>
+    <p class="msg" id="msg" role="status"></p>
+    <div id="box"></div>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap">
+    <p id="barTxt"></p>
+    <button class="btn btn-sm" id="undo" type="button">Deshacer</button>
+    <button class="btn btn-solid btn-sm" id="save" type="button">Guardar</button>
+  </div>
+</div>
+
+<script src="datos.js"></script>
+<script>
+(() => {
+  /* Dónde vive la página en GitHub */
+  const REPO = 'snakedevsoft2/LAMANADA', BRANCH = 'main', FILE = 'numeros.js';
+  const API = 'https://api.github.com/repos/' + REPO;
+  const KEY = 'manada-panel-clave';
+  const HEADER = '/* =============================================================\n' +
+    '   LA MANADA W · Números apartados (tachados) de cada sorteo\n' +
+    '   Este archivo lo actualiza el panel (panel.html). Si lo editas a mano,\n' +
+    '   deja la misma forma: "id del sorteo": [números apartados].\n' +
+    '   ============================================================= */\n';
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const S = ((window.MANADA || {}).sorteos || []).filter(s => s && s.id);
+  const cifOf = s => Math.max(1, Math.min(3, s.cifras || 2));
+  const lbl = (n, s) => String(n).padStart(cifOf(s), '0');
+  const base = location.href.split('#')[0].split('?')[0].replace(/panel\.html$/i, '');
+
+  let token = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || '';
+  let sha = null, fileObj = {}, orig = {}, cur = {}, active = 0, busy = false;
+
+  /* ---------- GitHub ---------- */
+  const gh = (path, opt = {}) => fetch(API + path, {
+    method: opt.method || 'GET',
+    cache: 'no-store',
+    headers: Object.assign({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+      opt.body ? { 'Content-Type': 'application/json' } : {}),
+    body: opt.body ? JSON.stringify(opt.body) : undefined
+  });
+  const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  const b64enc = s => { let bin = ''; new TextEncoder().encode(s).forEach(b => { bin += String.fromCharCode(b); }); return btoa(bin); };
+  const parse = txt => {
+    const a = txt.indexOf('{', Math.max(0, txt.indexOf('window.NUMEROS'))), b = txt.lastIndexOf('}');
+    return JSON.parse(txt.slice(a, b + 1));
+  };
+  const build = obj => HEADER + 'window.NUMEROS = {\n' +
+    Object.keys(obj).map(k => '  ' + JSON.stringify(k) + ': [' + obj[k].join(', ') + ']').join(',\n') + '\n};\n';
+  const fail = (r, saving) => {
+    if (r.status === 401) return 'La clave no es válida o ya venció. Sal y vuelve a entrar con una nueva.';
+    if (r.status === 403 || r.status === 404) return saving
+      ? 'La clave no tiene permiso para guardar. Debe tener «Contents: Read and write» sobre LAMANADA.'
+      : 'La clave no tiene acceso al repositorio LAMANADA.';
+    return 'GitHub respondió con un error (' + r.status + '). Intenta de nuevo.';
+  };
+
+  const load = async () => {
+    const r = await gh('/contents/' + FILE + '?ref=' + BRANCH);
+    if (r.ok) {
+      const j = await r.json();
+      sha = j.sha;
+      fileObj = parse(b64dec(j.content));
+    } else if (r.status === 404 && (await gh('')).ok) {
+      sha = null; fileObj = {};          // el archivo todavía no existe: se crea al guardar
+    } else {
+      throw new Error(fail(r));
+    }
+    S.forEach(s => {
+      const total = Math.pow(10, cifOf(s));
+      orig[s.id] = new Set((fileObj[s.id] || []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < total));
+      cur[s.id] = new Set(orig[s.id]);
+    });
+  };
+
+  const diffOf = id => ({
+    add: [...cur[id]].filter(n => !orig[id].has(n)),
+    del: [...orig[id]].filter(n => !cur[id].has(n))
+  });
+  const pending = () => S.reduce((t, s) => { const d = diffOf(s.id); return t + d.add.length + d.del.length; }, 0);
+
+  const save = async (retry = true) => {
+    const changed = S.filter(s => { const d = diffOf(s.id); return d.add.length || d.del.length; });
+    if (!changed.length) return;
+    const out = Object.assign({}, fileObj);
+    S.forEach(s => { out[s.id] = [...cur[s.id]].sort((a, b) => a - b); });
+    const body = { message: 'Panel: actualiza números (' + changed.map(s => s.nombre).join(', ') + ')', content: b64enc(build(out)), branch: BRANCH };
+    if (sha) body.sha = sha;
+    const r = await gh('/contents/' + FILE, { method: 'PUT', body });
+    if ((r.status === 409 || r.status === 422) && retry) {
+      // Alguien guardó al mismo tiempo: se traen sus cambios y se vuelven a aplicar los nuestros
+      const diffs = S.map(s => Object.assign({ id: s.id }, diffOf(s.id)));
+      await load();
+      diffs.forEach(d => { d.add.forEach(n => cur[d.id].add(n)); d.del.forEach(n => cur[d.id].delete(n)); });
+      return save(false);
+    }
+    if (!r.ok) throw new Error(fail(r, true));
+    sha = (await r.json()).content.sha;
+    fileObj = out;
+    S.forEach(s => { orig[s.id] = new Set(cur[s.id]); });
+  };
+
+  /* ---------- Pantalla ---------- */
+  const say = (el, txt, kind) => { el.textContent = txt; el.className = 'msg' + (kind ? ' ' + kind : ''); };
+
+  const counts = s => {
+    const total = Math.pow(10, cifOf(s)), off = cur[s.id].size;
+    return { total, off, free: total - off };
+  };
+
+  const render = () => {
+    if (!S.length) { $('#box').innerHTML = '<p class="hint">No hay sorteos en datos.js.</p>'; return; }
+    $('#box').innerHTML =
+      '<div class="tabs" role="tablist" aria-label="Sorteos">' + S.map((s, i) => {
+        const c = counts(s);
+        return '<button class="tab" type="button" role="tab" data-tab="' + i + '" aria-selected="' + (i === active) + '"><b>' + esc(s.nombre) +
+          '</b><small data-tabc="' + i + '">' + c.free + ' disponibles</small></button>';
+      }).join('') + '</div>' +
+      S.map((s, i) => {
+        const c = counts(s), cif = cifOf(s);
+        let cells = '';
+        for (let n = 0; n < c.total; n++) {
+          const off = cur[s.id].has(n), chg = off !== orig[s.id].has(n);
+          cells += '<button type="button" class="n' + (off ? ' off' : '') + (chg ? ' chg' : '') + '" data-n="' + n + '" aria-pressed="' + off + '">' + lbl(n, s) + '</button>';
+        }
+        const url = base + '#' + encodeURIComponent(s.id);
+        return '<div class="sorteo" data-i="' + i + '"' + (i === active ? '' : ' hidden') + '>' +
+          '<h2>' + esc(s.nombre) + '</h2>' +
+          '<p class="stat" data-stat><b>' + c.free + '</b> disponibles · <b>' + c.off + '</b> apartados</p>' +
+          '<p class="hint">Toca un número para tacharlo. Tócalo otra vez para liberarlo.</p>' +
+          '<div class="legend" aria-hidden="true"><span><i></i>Disponible</span><span><i class="l-off"></i>Apartado</span><span><i class="l-chg"></i>Sin guardar</span></div>' +
+          (cif > 2 ? '<input class="field search" type="search" inputmode="numeric" placeholder="Buscar número" aria-label="Buscar número">' : '') +
+          '<div class="grid g' + cif + '">' + cells + '</div>' +
+          '<div class="bulk"><button class="link" type="button" data-all="free">Liberar todos</button><button class="link" type="button" data-all="off">Tachar todos</button></div>' +
+          '<div class="share"><p>Enlace para compartir</p><div class="share-row"><input readonly value="' + esc(url) + '" aria-label="Enlace para compartir">' +
+          '<button class="btn btn-sm" type="button" data-copy>Copiar</button></div></div>' +
+        '</div>';
+      }).join('');
+    refreshBar();
+  };
+
+  const refreshPanel = i => {
+    const s = S[i], c = counts(s), p = $('#box').querySelector('.sorteo[data-i="' + i + '"]');
+    p.querySelector('[data-stat]').innerHTML = '<b>' + c.free + '</b> disponibles · <b>' + c.off + '</b> apartados';
+    $('#box').querySelector('[data-tabc="' + i + '"]').textContent = c.free + ' disponibles';
+    p.querySelectorAll('.n').forEach(b => {
+      const n = +b.dataset.n, off = cur[s.id].has(n);
+      b.classList.toggle('off', off);
+      b.classList.toggle('chg', off !== orig[s.id].has(n));
+      b.setAttribute('aria-pressed', off);
+    });
+  };
+
+  const refreshBar = () => {
+    const k = pending();
+    $('#bar').hidden = !k;
+    $('#barTxt').textContent = k === 1 ? '1 cambio sin guardar' : k + ' cambios sin guardar';
+  };
+
+  $('#box').addEventListener('click', e => {
+    const t = e.target;
+    const tab = t.closest('[data-tab]');
+    if (tab) {
+      active = +tab.dataset.tab;
+      $('#box').querySelectorAll('[data-tab]').forEach((b, k) => b.setAttribute('aria-selected', k === active));
+      $('#box').querySelectorAll('.sorteo').forEach((p, k) => { p.hidden = k !== active; });
+      return;
+    }
+    const panel = t.closest('.sorteo');
+    if (!panel) return;
+    const i = +panel.dataset.i, s = S[i];
+    const cell = t.closest('.n');
+    if (cell) {
+      const n = +cell.dataset.n;
+      cur[s.id].has(n) ? cur[s.id].delete(n) : cur[s.id].add(n);
+      const off = cur[s.id].has(n);
+      cell.classList.toggle('off', off);
+      cell.classList.toggle('chg', off !== orig[s.id].has(n));
+      cell.setAttribute('aria-pressed', off);
+      const c = counts(s);
+      panel.querySelector('[data-stat]').innerHTML = '<b>' + c.free + '</b> disponibles · <b>' + c.off + '</b> apartados';
+      $('#box').querySelector('[data-tabc="' + i + '"]').textContent = c.free + ' disponibles';
+      say($('#msg'), '');
+      refreshBar();
+      return;
+    }
+    const all = t.closest('[data-all]');
+    if (all) {
+      const total = Math.pow(10, cifOf(s));
+      const txt = all.dataset.all === 'free' ? '¿Liberar todos los números de ' + s.nombre + '?' : '¿Tachar todos los números de ' + s.nombre + '?';
+      if (!confirm(txt)) return;
+      cur[s.id] = all.dataset.all === 'free' ? new Set() : new Set(Array.from({ length: total }, (_, n) => n));
+      refreshPanel(i); refreshBar();
+      return;
+    }
+    if (t.closest('[data-copy]')) {
+      const input = panel.querySelector('.share-row input'), btn = t.closest('[data-copy]');
+      const done = () => { btn.textContent = 'Copiado'; setTimeout(() => { btn.textContent = 'Copiar'; }, 2000); };
+      (navigator.clipboard ? navigator.clipboard.writeText(input.value) : Promise.reject())
+        .then(done, () => { input.select(); document.execCommand('copy'); done(); });
+    }
+  });
+  $('#box').addEventListener('input', e => {
+    if (!e.target.classList.contains('search')) return;
+    const q = e.target.value.replace(/\D/g, '');
+    const s = S[+e.target.closest('.sorteo').dataset.i];
+    e.target.closest('.sorteo').querySelectorAll('.n').forEach(b => { b.hidden = q !== '' && !lbl(b.dataset.n, s).includes(q); });
+  });
+
+  $('#undo').addEventListener('click', () => {
+    S.forEach(s => { cur[s.id] = new Set(orig[s.id]); });
+    S.forEach((_, i) => refreshPanel(i));
+    refreshBar();
+    say($('#msg'), 'Cambios deshechos.');
+  });
+
+  $('#save').addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    const btn = $('#save');
+    btn.disabled = true; btn.textContent = 'Guardando…';
+    try {
+      await save();
+      S.forEach((_, i) => refreshPanel(i));
+      refreshBar();
+      say($('#msg'), 'Guardado ✓ La página se actualiza en 1 o 2 minutos.', 'ok');
+    } catch (err) {
+      say($('#msg'), err.message || 'No se pudo guardar. Revisa tu conexión e intenta de nuevo.', 'err');
+    } finally {
+      busy = false; btn.disabled = false; btn.textContent = 'Guardar';
+    }
+  });
+
+  addEventListener('beforeunload', e => { if (pending()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- Entrar / salir ---------- */
+  const start = async () => {
+    $('#login').hidden = true;
+    $('#app').hidden = false;
+    $('#out').hidden = false;
+    say($('#msg'), 'Cargando números…');
+    try {
+      await load();
+      render();
+      say($('#msg'), '');
+    } catch (err) {
+      say($('#msg'), err.message || 'No se pudo conectar. Revisa tu conexión.', 'err');
+      if (/clave/i.test(err.message || '')) showLogin(err.message);
+    }
+  };
+  const showLogin = txt => {
+    $('#app').hidden = true;
+    $('#out').hidden = true;
+    $('#bar').hidden = true;
+    $('#login').hidden = false;
+    say($('#loginMsg'), txt || '', txt ? 'err' : '');
+  };
+
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    token = $('#token').value.trim();
+    if (!token) return;
+    say($('#loginMsg'), 'Comprobando…');
+    try {
+      await load();
+    } catch (err) {
+      token = '';
+      say($('#loginMsg'), err.message || 'No se pudo conectar. Revisa tu conexión.', 'err');
+      return;
+    }
+    ($('#remember').checked ? localStorage : sessionStorage).setItem(KEY, token);
+    $('#token').value = '';
+    $('#login').hidden = true;
+    $('#app').hidden = false;
+    $('#out').hidden = false;
+    say($('#msg'), '');
+    render();
+  });
+
+  $('#out').addEventListener('click', () => {
+    if (pending() && !confirm('Tienes cambios sin guardar. ¿Salir de todas formas?')) return;
+    localStorage.removeItem(KEY);
+    sessionStorage.removeItem(KEY);
+    token = '';
+    S.forEach(s => { cur[s.id] = new Set(); orig[s.id] = new Set(); });
+    showLogin();
+  });
+
+  if (token) start(); else showLogin();
+})();
+</script>
+</body>
+</html>

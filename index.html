@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Manada W</title>
-<meta name="description" content="La Manada W · Conoce la dinámica de hoy, elige tu número y consulta los resultados.">
+<meta name="description" content="La Manada W · Conoce los sorteos activos, elige tu número y consulta los resultados.">
 <meta name="theme-color" content="#070605">
 <meta property="og:title" content="La Manada W">
 <meta property="og:description" content="Aquí compartimos la emoción de jugar y la alegría de celebrar juntos.">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Montserrat:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
@@ -99,44 +99,78 @@ h2,.tagline,.motto{text-wrap:balance}
   mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);
   mask-composite:intersect}
 .tagline{font:italic 400 clamp(21px,3vw,27px)/1.4 var(--italic);max-width:28ch;margin:10px auto 0}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:30px;padding:11px 20px;border:1px solid var(--line-2);border-radius:40px;background:rgba(7,6,5,.55);font:500 10.5px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);text-decoration:none;transition:border-color .3s}
+.pill:hover{border-color:var(--gold)}
+.pill b{font-weight:500;color:var(--text);white-space:nowrap}
+.pill[hidden]{display:none}
+.pill+.cta{margin-top:24px}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
 @media (max-width:479px){.cta .btn{width:100%}}
 .cue{position:absolute;left:50%;bottom:26px;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);opacity:.6}
 
-/* ---------- hoy ---------- */
-.facts{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);background:var(--surface)}
-.facts>div{padding:28px 14px;text-align:center;border-color:var(--line);border-style:solid;border-width:0}
-.facts>div:nth-child(odd){border-right-width:1px}
-.facts>div:nth-child(-n+2){border-bottom-width:1px}
-.facts span{display:block;font:400 10px/1.6 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.facts strong{font:400 clamp(16px,1.9vw,19px)/1.35 var(--serif);letter-spacing:.04em}
-@media (min-width:820px){
-  .facts{grid-template-columns:repeat(4,1fr)}
-  .facts>div{border-width:0!important}
-  .facts>div+div{border-left-width:1px!important}
-}
-.count-cap{text-align:center;margin-top:56px}
-.count{display:flex;justify-content:center;gap:clamp(18px,5vw,48px);margin-top:26px;text-align:center}
+/* ---------- sorteos ---------- */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;max-width:640px;margin:0 auto 64px;background:var(--line);border:1px solid var(--line);scroll-margin-top:90px}
+.tab{background:var(--bg);border:0;padding:18px 10px 16px;cursor:pointer;text-align:center;color:var(--muted);transition:background .3s,color .3s}
+.tab b{display:block;font:400 clamp(13px,3.6vw,15px)/1.35 var(--serif);letter-spacing:.06em;text-wrap:balance}
+.tab small{display:block;margin-top:6px;font-size:11px;letter-spacing:.06em}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:#14110d;color:var(--text);box-shadow:inset 0 -2px var(--gold)}
+.tab[aria-selected="true"] small{color:var(--gold-soft)}
+.sorteo{max-width:880px;margin:0 auto;scroll-margin-top:90px}
+.sorteo[hidden]{display:none}
+.s-head{text-align:center;margin-bottom:40px}
+.s-head h3{font:400 clamp(26px,4vw,36px)/1.2 var(--serif);letter-spacing:.06em;margin-top:14px;text-wrap:balance}
+.s-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.s-links .btn{min-height:42px;padding:0 20px;font-size:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--surface)}
+.facts>div{padding:26px 12px;text-align:center}
+.facts>div+div{border-left:1px solid var(--line)}
+.facts>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+@media (min-width:700px){.facts.c3{grid-template-columns:repeat(3,1fr)}.facts.c3>div:nth-child(3){grid-column:auto;border-left:1px solid var(--line);border-top:0}}
+.facts span{display:block;font:400 10px/1.6 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.facts strong{font:400 clamp(17px,2vw,20px)/1.35 var(--serif);letter-spacing:.04em}
+.count-wrap{text-align:center;margin-top:52px}
+.count-wrap[hidden]{display:none}
+.count-what{font:italic 400 20px/1.4 var(--italic);margin-top:10px}
+.count{display:flex;justify-content:center;gap:clamp(18px,5vw,48px);margin-top:22px}
 .count b{display:block;font:400 clamp(34px,5vw,48px)/1 var(--serif);color:var(--gold-soft);font-variant-numeric:tabular-nums}
 .count span{display:block;margin-top:10px;font:400 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 .count-done{font:italic 400 22px/1.4 var(--italic);color:var(--gold-soft)}
-.prizes{max-width:640px;margin:72px auto 0}
-.prizes .label{text-align:center;margin-bottom:22px}
-.prizes li{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
-.prizes li:first-child{border-top:1px solid var(--line)}
-.prizes h3{font:400 16px/1.3 var(--serif);letter-spacing:.06em}
-.prizes small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
-.prizes em{font:400 18px/1 var(--serif);font-style:normal;color:var(--gold-soft);white-space:nowrap}
+.games-cap{text-align:center;margin:64px 0 22px}
+.games{display:grid;gap:16px}
+.games.one{max-width:560px;margin:0 auto}
+@media (min-width:700px){.games.two{grid-template-columns:1fr 1fr}}
+.game{display:flex;flex-direction:column;align-items:center;padding:30px 24px 24px;background:var(--surface);border:1px solid var(--line);text-align:center}
+.game>*+*{margin-top:8px}
+.game-when{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.game h4{font:400 19px/1.3 var(--serif);letter-spacing:.06em}
+.game-lot{font:italic 400 20px/1.3 var(--italic);color:#d6cfc1}
+.game-big{font:400 clamp(34px,5vw,42px)/1.1 var(--serif);color:var(--gold-soft);letter-spacing:.02em;margin-top:16px!important}
+.game-note{color:var(--muted);font-size:13.5px}
+.game ul{list-style:none;align-self:stretch;margin-top:20px;border-top:1px solid var(--line);text-align:left}
+.game ul:first-child{margin-top:0}
+.game li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:#d6cfc1}
+.game li b{display:block;font:400 15px/1.3 var(--serif);letter-spacing:.05em;color:var(--text)}
+.game li small{display:block;font-size:13px;color:var(--muted)}
+.game li b+small{margin-top:3px}
+.game li em{font:400 17px/1 var(--serif);font-style:normal;color:var(--gold-soft);white-space:nowrap}
+.game.done{opacity:.45}
+.rules{max-width:640px;margin:40px auto 0}
+.rules .label{text-align:center;margin-bottom:16px}
+.rules ol{list-style:none;display:grid;gap:8px}
+.rules li{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border:1px solid var(--line);font-size:13.5px;line-height:1.6;color:#d6cfc1}
+.rules li span{font:400 14px/1 var(--serif);color:var(--gold)}
 
 /* ---------- números ---------- */
-.numbers{max-width:640px;margin:88px auto 0;text-align:center}
-.numbers h3{font:400 clamp(22px,3vw,28px)/1.2 var(--serif);letter-spacing:.06em;margin-top:16px}
+.numbers{max-width:640px;margin:80px auto 0;text-align:center}
+.numbers-title{font:400 clamp(22px,3vw,28px)/1.2 var(--serif);letter-spacing:.06em;margin-top:16px}
 .numbers .hint{color:var(--muted);margin-top:10px}
+.numbers .hint b{font-weight:500;color:var(--gold-soft)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:30px 0 22px}
 .legend{display:flex;flex-wrap:wrap;gap:20px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
-.legend i{width:12px;height:12px;border:1px solid var(--line-2)}
-.legend .l-off{border-color:var(--dim);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--dim) 3px 4px)}
+.legend i{width:14px;height:14px;border:1px solid rgba(201,164,92,.7);background:rgba(201,164,92,.1);border-radius:2px}
+.legend .l-off{border-color:rgba(255,255,255,.1);background:linear-gradient(to top right,transparent 45%,rgba(201,164,92,.6) 45% 55%,transparent 55%)}
 .switch{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer}
 .switch input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border:1px solid var(--line-2);border-radius:9px;position:relative;cursor:pointer;transition:background .3s}
 .switch input::after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:var(--muted);transition:transform .3s,background .3s}
@@ -146,12 +180,13 @@ h2,.tagline,.motto{text-wrap:balance}
 .search[hidden]{display:none}
 .search::placeholder{color:var(--muted)}
 .search:focus{outline:none;border-color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}
 .grid.g2{grid-template-columns:repeat(5,1fr)}
-@media (min-width:560px){.grid.g2{grid-template-columns:repeat(10,1fr)}}
-.n{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:2px;font:400 15px/1 var(--serif);letter-spacing:.04em;text-decoration:none;color:var(--text);transition:border-color .25s,background .25s,color .25s}
+@media (min-width:560px){.grid.g2{grid-template-columns:repeat(10,1fr);gap:7px}}
+.n{aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(201,164,92,.62);border-radius:4px;background:rgba(201,164,92,.08);font:600 clamp(19px,5.4vw,21px)/1 var(--sans);font-variant-numeric:tabular-nums;text-decoration:none;color:#fff;transition:border-color .25s,background .25s,color .25s}
+@media (min-width:560px){.n{font-size:18px}}
 a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--bg)}
-.n.off{color:var(--dim);border-color:rgba(255,255,255,.04);cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.025) 6px 7px)}
+.n.off{font-weight:500;color:#625a4f;border-color:rgba(255,255,255,.07);cursor:not-allowed;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(201,164,92,.42) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + 1px))}
 .grid.only .n.off{display:none}
 .grid .n[hidden]{display:none}
 
@@ -234,6 +269,7 @@ a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);colo
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.2c0 .9.7 1.8 1.8 1.8h10.4c1 0 1.8-.9 1.8-1.8V12"/></symbol>
   <symbol id="ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1"/></symbol>
 </svg>
 
@@ -241,7 +277,7 @@ a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);colo
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="La Manada W, inicio"><img src="favicon.png" alt=""><span>La Manada W</span></a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#hoy">Hoy</a>
+      <a href="#sorteos">Sorteos</a>
       <a href="#resultados">Resultados</a>
       <a href="#nosotros">Nosotros</a>
     </nav>
@@ -260,61 +296,25 @@ a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);colo
       <h1 class="sr">La Manada W</h1>
       <img class="hero-logo" src="logo.jpg" width="1000" height="1000" alt="Logo de La Manada W: un lobo detrás de las iniciales L y W en dorado">
       <p class="tagline">Aquí compartimos la emoción de jugar y la alegría de celebrar juntos.</p>
+      <a class="pill" id="pill" href="#sorteos" hidden></a>
       <div class="cta">
-        <a class="btn btn-solid" href="#numeros">Ver números disponibles</a>
+        <a class="btn btn-solid" href="#sorteos">Ver números disponibles</a>
         <a class="btn btn-line" data-wa="Hola La Manada W 💛 Quiero información de la dinámica de hoy." href="#"><svg aria-hidden="true"><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
       </div>
     </div>
     <span class="cue" aria-hidden="true"></span>
   </section>
 
-  <!-- ¿Qué juega hoy? + números -->
-  <section class="sec" id="hoy">
+  <!-- Sorteos activos: cada uno con su tabla de números -->
+  <section class="sec" id="sorteos">
     <div class="wrap">
       <header class="head reveal">
-        <p class="label">Dinámica activa</p>
-        <h2>¿Qué juega hoy?</h2>
+        <p class="label">Sorteos activos</p>
+        <h2>Elige tu sorteo</h2>
         <div class="orn"><i></i></div>
         <p>Toca el número que te guste y te llevamos a WhatsApp para apartarlo.</p>
       </header>
-
-      <div class="reveal">
-        <div class="facts">
-          <div><span>Lotería</span><strong id="f-lot">—</strong></div>
-          <div><span>Fecha</span><strong id="f-fecha">—</strong></div>
-          <div><span>Hora del sorteo</span><strong id="f-hora">—</strong></div>
-          <div><span>Valor del número</span><strong id="f-valor">—</strong></div>
-        </div>
-        <div id="countWrap">
-          <p class="label count-cap">Juega en</p>
-          <div class="count" role="timer" aria-live="off">
-            <div><b data-u="d">00</b><span>Días</span></div>
-            <div><b data-u="h">00</b><span>Horas</span></div>
-            <div><b data-u="m">00</b><span>Min</span></div>
-            <div><b data-u="s">00</b><span>Seg</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="prizes reveal">
-        <p class="label">Plan de premios</p>
-        <ol id="premios"></ol>
-      </div>
-
-      <div class="numbers reveal" id="numeros">
-        <p class="label">Elige tu número</p>
-        <h3>Números disponibles</h3>
-        <p class="hint" id="disp">—</p>
-        <div class="tools">
-          <div class="legend" aria-hidden="true">
-            <span><i></i>Disponible</span>
-            <span><i class="l-off"></i>Apartado</span>
-          </div>
-          <label class="switch"><input type="checkbox" id="only"> Solo disponibles</label>
-        </div>
-        <input class="search" id="search" type="search" inputmode="numeric" placeholder="Busca tu número" aria-label="Busca tu número" hidden>
-        <div class="grid" id="grid" aria-label="Números"></div>
-      </div>
+      <div class="reveal" id="sorteosBox"></div>
     </div>
   </section>
 
@@ -372,7 +372,7 @@ a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);colo
 
 <a class="fab" data-wa="Hola La Manada W 💛 Quiero información de la dinámica de hoy." href="#" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
-<dialog class="proof" id="proof" aria-label="Comprobante de pago">
+<dialog class="proof" id="proof" aria-label="Imagen">
   <button class="proof-x" id="proofX" type="button" aria-label="Cerrar">✕</button>
   <img id="proofImg" src="" alt="">
 </dialog>
@@ -381,7 +381,6 @@ a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);colo
 <script>
 (() => {
   const D = window.MANADA || {};
-  const H = D.hoy || {};
   const TZ = 'America/Bogota';
   const $ = s => document.querySelector(s);
   const phone = String(D.whatsapp || '').replace(/\D/g, '');
@@ -400,72 +399,236 @@ a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);colo
   }
   $('#year').textContent = new Date().getFullYear();
 
-  /* ¿Qué juega hoy? */
-  const draw = H.fecha ? new Date(H.fecha + 'T' + (H.hora || '00:00') + ':00-05:00') : null;
-  const valid = draw && !isNaN(draw);
-  const fechaTxt = valid ? cap(fmt(draw, { weekday: 'long', day: 'numeric', month: 'long' })) : '';
-  $('#f-lot').textContent = H.loteria || '—';
-  $('#f-fecha').textContent = fechaTxt || '—';
-  $('#f-hora').textContent = valid ? fmt(draw, { hour: 'numeric', minute: '2-digit', hour12: true }) : '—';
-  $('#f-valor').textContent = money(H.valor);
-
-  const countWrap = $('#countWrap');
-  let timer;
-  const tick = () => {
-    const ms = draw - Date.now();
-    if (ms <= 0) {
-      countWrap.innerHTML = '<p class="count-done count-cap">Ya jugó · muy pronto publicamos el resultado.</p>';
-      clearInterval(timer);
-      return;
-    }
-    const s = Math.floor(ms / 1000);
-    const parts = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-    for (const k in parts) countWrap.querySelector('[data-u="' + k + '"]').textContent = String(parts[k]).padStart(2, '0');
+  /* Visor de imágenes (comprobantes y afiches) */
+  const dlg = $('#proof'), dlgImg = $('#proofImg');
+  const openImg = (src, label) => {
+    dlgImg.src = src;
+    dlgImg.alt = label;
+    dlg.setAttribute('aria-label', label);
+    if (dlg.showModal) dlg.showModal(); else window.open(src, '_blank');
   };
-  if (valid) { tick(); timer = setInterval(tick, 1000); } else { countWrap.hidden = true; }
+  $('#proofX').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-  $('#premios').innerHTML = (H.premios || []).map(p =>
-    '<li><div><h3>' + esc(p.titulo) + '</h3>' + (p.detalle ? '<small>' + esc(p.detalle) + '</small>' : '') +
-    '</div><em>' + esc(money(p.valor)) + '</em></li>').join('');
-  if (!(H.premios || []).length) $('.prizes').hidden = true;
+  /* ---------- Sorteos: cada uno con su tabla ----------
+     La información sale de datos.js y los números apartados de numeros.js,
+     que se pide sin caché para que los tachados del panel se vean enseguida. */
+  const S = (D.sorteos || []).filter(s => s && s.id);
+  const sbox = $('#sorteosBox');
+  const when = j => {
+    if (!j.fecha) return null;
+    const d = new Date(j.fecha + 'T' + (j.hora || '00:00') + ':00-05:00');
+    return isNaN(d) ? null : d;
+  };
+  const bigOf = j => j.total || ((j.premios || []).length === 1 ? j.premios[0].valor : 0);
+  const joinY = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a.join('');
+  const daysTxt = ds => {
+    if (ds.length === 1) return cap(fmt(ds[0], { weekday: 'long', day: 'numeric', month: 'long' }));
+    const ms = ds.map(d => fmt(d, { month: 'long' }));
+    return ms.every(m => m === ms[0])
+      ? joinY(ds.map(d => fmt(d, { day: 'numeric' }))) + ' de ' + ms[0]
+      : joinY(ds.map(d => fmt(d, { day: 'numeric', month: 'short' }).replace('.', '')));
+  };
+  const shareUrl = id => location.href.split('#')[0] + '#' + encodeURIComponent(id);
+  const UNITS = '<div><b data-u="d">00</b><span>Días</span></div><div><b data-u="h">00</b><span>Horas</span></div>' +
+    '<div><b data-u="m">00</b><span>Min</span></div><div><b data-u="s">00</b><span>Seg</span></div>';
 
-  /* Números: al tocar uno disponible se abre WhatsApp */
-  const cif = Math.max(1, Math.min(4, H.cifras || 2));
-  const total = Math.pow(10, cif);
-  const taken = new Set((H.ocupados || []).map(Number).filter(n => n >= 0 && n < total));
-  const grid = $('#grid');
-  grid.classList.add('g' + cif);
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < total; i++) {
-    const lbl = String(i).padStart(cif, '0');
-    let el;
-    if (taken.has(i)) {
-      el = document.createElement('span');
-      el.className = 'n off';
-      el.setAttribute('aria-label', lbl + ', apartado');
-    } else {
-      el = document.createElement('a');
-      el.className = 'n';
-      el.href = wa('Hola La Manada W 💛 Quiero el número ' + lbl + ' para la dinámica de ' + (H.loteria || 'hoy') +
-        (fechaTxt ? ' del ' + fechaTxt.toLowerCase() : '') + '. ¿Sigue disponible?');
-      newTab(el);
-      el.setAttribute('aria-label', 'Apartar el número ' + lbl + ' por WhatsApp');
-    }
-    el.textContent = lbl;
-    el.dataset.n = lbl;
-    frag.appendChild(el);
-  }
-  grid.appendChild(frag);
-  $('#disp').textContent = (total - taken.size) + ' de ' + total + ' disponibles';
-  $('#only').addEventListener('change', e => grid.classList.toggle('only', e.target.checked));
-  if (cif > 2) {
-    const search = $('#search');
-    search.hidden = false;
-    search.addEventListener('input', () => {
-      const q = search.value.replace(/\D/g, '');
-      grid.querySelectorAll('.n').forEach(b => { b.hidden = q !== '' && !b.dataset.n.includes(q); });
+  const renderSorteos = () => {
+    const NUM = window.NUMEROS || {};
+    const multi = S.length > 1;
+    const M = S.map(s => {
+      const cif = Math.max(1, Math.min(3, s.cifras || 2));
+      const total = Math.pow(10, cif);
+      const taken = new Set((NUM[s.id] || []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < total));
+      const juegos = (s.juegos || []).map(j => Object.assign({}, j, { d: when(j) }));
+      return { s, cif, total, taken, juegos, free: total - taken.size };
     });
-  }
+
+    const panel = (m, i) => {
+      const s = m.s, now = Date.now();
+      const ds = m.juegos.map(j => j.d).filter(Boolean).sort((a, b) => a - b);
+      const facts = [['Valor del número', money(s.valor)], ['Disponibles', m.free + ' de ' + m.total]];
+      if (ds.length) facts.push(['Juega', daysTxt(ds)]);
+
+      const games = m.juegos.map(j => {
+        const done = j.d && j.d <= now, big = bigOf(j), pr = j.premios || [];
+        const whenTxt = done ? 'Ya jugó' : j.d
+          ? fmt(j.d, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '') + ' · ' + fmt(j.d, { hour: 'numeric', minute: '2-digit', hour12: true })
+          : '';
+        const list = pr.length === 1 && big
+          ? (pr[0].detalle ? '<p class="game-note">' + esc(pr[0].detalle) + '</p>' : '')
+          : '<ul>' + pr.map(p => '<li><span>' + (p.titulo ? '<b>' + esc(p.titulo) + '</b>' : '') +
+              (p.detalle ? '<small>' + esc(p.detalle) + '</small>' : '') + '</span><em>' + esc(money(p.valor)) + '</em></li>').join('') + '</ul>';
+        return '<article class="game' + (done ? ' done' : '') + '">' +
+          (whenTxt ? '<p class="game-when">' + esc(whenTxt) + '</p>' : '') +
+          (j.titulo ? '<h4>' + esc(j.titulo) + '</h4>' : '') +
+          (j.loteria ? '<p class="game-lot">' + esc(j.loteria) + '</p>' : '') +
+          (big ? '<p class="game-big">' + esc(money(big)) + '</p>' : '') + list + '</article>';
+      }).join('');
+
+      const rules = (s.condiciones || []).length
+        ? '<div class="rules"><p class="label">Condiciones</p><ol>' +
+          s.condiciones.map((c, k) => '<li><span>' + (k + 1) + '</span>' + esc(c) + '</li>').join('') + '</ol></div>'
+        : '';
+
+      let cells = '';
+      for (let n = 0; n < m.total; n++) {
+        const l = String(n).padStart(m.cif, '0');
+        cells += m.taken.has(n)
+          ? '<span class="n off" data-n="' + l + '" aria-label="' + l + ', apartado">' + l + '</span>'
+          : '<a class="n" data-n="' + l + '" target="_blank" rel="noopener" aria-label="Apartar el número ' + l + ' por WhatsApp" href="' +
+            esc(wa('Hola La Manada W 💛 Quiero el número ' + l + ' · ' + s.nombre + '. ¿Sigue disponible?')) + '">' + l + '</a>';
+      }
+
+      return '<div class="sorteo" id="p-' + esc(s.id) + '" role="' + (multi ? 'tabpanel' : 'region') + '"' +
+        (multi ? ' aria-labelledby="t-' + i + '"' : ' aria-label="' + esc(s.nombre) + '"') + (i ? ' hidden' : '') + '>' +
+        '<header class="s-head">' + (s.etiqueta ? '<p class="label">' + esc(s.etiqueta) + '</p>' : '') +
+          '<h3>' + esc(s.nombre) + '</h3>' +
+          '<div class="s-links"><button class="btn btn-line" type="button" data-share="' + i + '"><svg aria-hidden="true"><use href="#share"/></svg><span>Compartir</span></button>' +
+          (s.afiche ? '<button class="btn btn-line" type="button" data-afiche="' + i + '">Ver afiche</button>' : '') + '</div>' +
+        '</header>' +
+        '<div class="facts' + (facts.length > 2 ? ' c3' : '') + '">' +
+          facts.map(f => '<div><span>' + f[0] + '</span><strong>' + esc(f[1]) + '</strong></div>').join('') + '</div>' +
+        '<div class="count-wrap"' + (ds.length ? '' : ' hidden') + '></div>' +
+        (games ? '<p class="label games-cap">Plan de premios</p><div class="games ' + (m.juegos.length > 1 ? 'two' : 'one') + '">' + games + '</div>' : '') +
+        rules +
+        '<div class="numbers"><p class="label">Elige tu número</p><h4 class="numbers-title">Números disponibles</h4>' +
+          '<p class="hint">' + (m.free ? 'Quedan <b>' + m.free + '</b> de ' + m.total : 'Todos los números están apartados') + '</p>' +
+          '<div class="tools"><div class="legend" aria-hidden="true"><span><i></i>Disponible</span><span><i class="l-off"></i>Apartado</span></div>' +
+          '<label class="switch"><input type="checkbox" class="only"> Solo disponibles</label></div>' +
+          (m.cif > 2 ? '<input class="search" type="search" inputmode="numeric" placeholder="Busca tu número" aria-label="Busca tu número">' : '') +
+          '<div class="grid g' + m.cif + '" aria-label="Números · ' + esc(s.nombre) + '">' + cells + '</div>' +
+        '</div></div>';
+    };
+
+    sbox.innerHTML = !S.length ? '<p class="empty-msg">Muy pronto anunciamos el próximo sorteo.</p>' :
+      (multi ? '<div class="tabs" role="tablist" aria-label="Sorteos">' + M.map((m, i) =>
+        '<button class="tab" type="button" role="tab" id="t-' + i + '" aria-controls="p-' + esc(m.s.id) + '" aria-selected="' + (i === 0) + '"' +
+        (i ? ' tabindex="-1"' : '') + '><b>' + esc(m.s.nombre) + '</b><small>' + esc(money(m.s.valor)) + ' · ' + m.free +
+        (m.free === 1 ? ' disponible' : ' disponibles') + '</small></button>').join('') + '</div>' : '') +
+      M.map(panel).join('');
+
+    /* Pestañas */
+    const tabs = [...sbox.querySelectorAll('.tab')];
+    const panels = [...sbox.querySelectorAll('.sorteo')];
+    const select = (i, focus) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    const go = i => { select(i); history.replaceState(null, '', '#' + encodeURIComponent(S[i].id)); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => go(i));
+      t.addEventListener('keydown', e => {
+        const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!k) return;
+        e.preventDefault();
+        const j = (i + k + tabs.length) % tabs.length;
+        go(j); tabs[j].focus();
+      });
+    });
+
+    /* Enlace directo a un sorteo: tupagina/#navidad */
+    const target = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const i = S.findIndex(s => s.id === id);
+      if (i < 0) return null;
+      if (tabs.length) select(i);
+      return tabs.length ? sbox.querySelector('.tabs') : panels[i];
+    };
+    const land = (el, smooth) => {
+      let y = 0;
+      for (let n = el; n; n = n.offsetParent) y += n.offsetTop;   // offsetTop ignora la animación de aparición
+      y = Math.max(0, y - 84);
+      try { scrollTo({ top: y, behavior: smooth ? 'smooth' : 'instant' }); } catch (_) { scrollTo(0, y); }
+    };
+    const first = target();
+    if (first) {
+      // Al llegar desde un enlace compartido se vuelve a ubicar cuando cargan fuentes e imágenes,
+      // salvo que la persona ya se haya movido.
+      let moved = false;
+      const stop = () => { moved = true; };
+      ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true }));
+      const again = () => { if (!moved) land(first); };
+      land(first);
+      if (document.fonts) document.fonts.ready.then(again);
+      if (document.readyState === 'complete') setTimeout(again, 50); else addEventListener('load', again);
+    }
+    addEventListener('hashchange', () => { const el = target(); if (el) land(el, true); });
+
+    /* Compartir, afiche y filtros */
+    const flash = (btn, txt) => {
+      const sp = btn.querySelector('span'), old = sp.textContent;
+      sp.textContent = txt;
+      setTimeout(() => { sp.textContent = old; }, 2200);
+    };
+    sbox.addEventListener('click', async e => {
+      const sh = e.target.closest('[data-share]');
+      if (sh) {
+        const s = S[+sh.dataset.share], url = shareUrl(s.id);
+        if (navigator.share) {
+          try { await navigator.share({ title: s.nombre + ' · La Manada W', text: s.nombre + ' · La Manada W 💛 Escoge tu número aquí:', url }); } catch (_) {}
+          return;
+        }
+        try { await navigator.clipboard.writeText(url); flash(sh, 'Enlace copiado'); }
+        catch (_) { window.prompt('Copia este enlace:', url); }
+        return;
+      }
+      const af = e.target.closest('[data-afiche]');
+      if (af) { const s = S[+af.dataset.afiche]; openImg(s.afiche, 'Afiche · ' + s.nombre); }
+    });
+    sbox.addEventListener('change', e => {
+      if (e.target.classList.contains('only')) e.target.closest('.numbers').querySelector('.grid').classList.toggle('only', e.target.checked);
+    });
+    sbox.addEventListener('input', e => {
+      if (!e.target.classList.contains('search')) return;
+      const q = e.target.value.replace(/\D/g, '');
+      e.target.closest('.numbers').querySelectorAll('.grid .n').forEach(b => { b.hidden = q !== '' && !b.dataset.n.includes(q); });
+    });
+
+    /* Cuenta regresiva al próximo juego de cada sorteo */
+    const counts = M.map((m, i) => m.juegos.some(j => j.d) ? { el: panels[i].querySelector('.count-wrap'), m, key: null } : null).filter(Boolean);
+    const tick = () => {
+      const now = Date.now();
+      counts.forEach(c => {
+        const next = c.m.juegos.filter(j => j.d && j.d > now).sort((a, b) => a.d - b.d)[0];
+        const key = next ? +next.d : 'done';
+        if (c.key !== key) {
+          c.key = key;
+          const what = next ? [next.titulo, next.loteria].filter(Boolean).join(' · ') : '';
+          c.el.innerHTML = next
+            ? '<p class="label">Próximo juego</p>' + (what ? '<p class="count-what">' + esc(what) + '</p>' : '') + '<div class="count" role="timer" aria-live="off">' + UNITS + '</div>'
+            : '<p class="count-done">Ya jugó · muy pronto publicamos el resultado.</p>';
+        }
+        if (!next) return;
+        const sec = Math.floor((next.d - now) / 1000);
+        const p = { d: Math.floor(sec / 86400), h: Math.floor(sec % 86400 / 3600), m: Math.floor(sec % 3600 / 60), s: sec % 60 };
+        for (const k in p) c.el.querySelector('[data-u="' + k + '"]').textContent = String(p[k]).padStart(2, '0');
+      });
+    };
+    if (counts.length) { tick(); setInterval(tick, 1000); }
+
+    /* Aviso del sorteo destacado en la portada */
+    const star = M.find(m => m.s.destacado);
+    if (star) {
+      const big = Math.max(0, ...star.juegos.map(bigOf).filter(v => typeof v === 'number'));
+      const pill = $('#pill');
+      pill.href = '#' + encodeURIComponent(star.s.id);
+      pill.innerHTML = '✦ ' + esc(star.s.nombre) + (big ? ' · <b>' + esc(money(big)) + '</b>' : '');
+      pill.hidden = false;
+      pill.addEventListener('click', e => {
+        if (location.hash !== pill.getAttribute('href')) return;   // si ya está en ese enlace, igual lo lleva
+        e.preventDefault();
+        const el = target();
+        if (el) land(el, true);
+      });
+    }
+  };
+
+  const numScript = document.createElement('script');
+  numScript.src = 'numeros.js?v=' + Date.now();
+  numScript.onload = numScript.onerror = renderSorteos;
+  document.head.appendChild(numScript);
 
   /* Resultados */
   const res = (D.resultados || []).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
@@ -486,17 +649,12 @@ a.n:hover,a.n:focus-visible{background:var(--gold);border-color:var(--gold);colo
   }).join('') : '<p class="empty-msg">Muy pronto publicaremos aquí los resultados.</p>';
   if (!res.length) box.style.display = 'block';
 
-  const dlg = $('#proof'), dlgImg = $('#proofImg');
   box.addEventListener('click', e => {
     const b = e.target.closest('.res-thumb');
     if (!b) return;
     const r = res[+b.dataset.i];
-    dlgImg.src = r.comprobante;
-    dlgImg.alt = 'Comprobante de pago · ' + (r.loteria || 'resultado') + ' · ' + r.fecha;
-    if (dlg.showModal) dlg.showModal(); else window.open(r.comprobante, '_blank');
+    openImg(r.comprobante, 'Comprobante de pago · ' + (r.loteria || 'resultado') + ' · ' + r.fecha);
   });
-  $('#proofX').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* Cabecera sólida al bajar */
   const top = $('#top');

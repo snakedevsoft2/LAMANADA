@@ -1,6 +1,8 @@
 /* =============================================================
    LA MANADA W · Datos de la página
-   Para actualizar la página edita SOLO este archivo.
+   Aquí se edita la información de los sorteos y los resultados.
+   Los números apartados (tachados) NO van aquí: se marcan en panel.html
+   (o a mano en numeros.js).
    ============================================================= */
 window.MANADA = {
 
@@ -10,24 +12,72 @@ window.MANADA = {
   // Usuario de Instagram (sin @)
   instagram: "la_manadaw",
 
-  /* ---------- ¿QUÉ JUEGA HOY? ----------
-     Al tocar un número disponible se abre WhatsApp con el mensaje listo. */
-  hoy: {
-    loteria: "Lotería de Medellín",
-    fecha: "2026-12-04",          // AAAA-MM-DD
-    hora: "22:30",                // formato 24 h, hora de Colombia
-    valor: 10000,                 // valor del número, en pesos
-    cifras: 2,                    // 2 = del 00 al 99  ·  3 = del 000 al 999
+  /* ---------- SORTEOS ACTIVOS ----------
+     Cada sorteo tiene su propia tabla de números. El primero es el que se ve al entrar.
+     Para agregar otro, copia un bloque { ... } completo y cámbiale el "id" y los datos.
 
-    // Números que ya están apartados (se ven apagados y no se pueden tocar)
-    ocupados: [3, 7, 12, 18, 21, 25, 33, 40, 47, 52, 58, 64, 69, 71, 77, 80, 88, 93, 99],
-
-    premios: [
-      { titulo: "Premio mayor",   valor: "$ 500.000", detalle: "Dos últimas cifras del premio mayor" },
-      { titulo: "Segundo premio", valor: "$ 100.000", detalle: "Dos primeras cifras del premio mayor" },
-      { titulo: "Tercer premio",  valor: "$ 50.000",  detalle: "Número invertido" }
-    ]
-  },
+     id        palabra corta, sin espacios ni tildes. Arma el enlace para compartir:
+               tupagina/#navidad
+     valor     valor del número, en pesos
+     cifras    2 = del 00 al 99  ·  3 = del 000 al 999
+     afiche    (opcional) imagen dentro de img/
+     destacado (opcional) true = se anuncia en la portada
+     juegos    cada fecha en que juega: lotería, fecha AAAA-MM-DD, hora 24 h (Colombia) y premios.
+               "total" (opcional) es la cifra grande que se muestra arriba de los premios. */
+  sorteos: [
+    {
+      id: "navidad",
+      nombre: "Gran Sorteo Navideño",
+      etiqueta: "Edición 2026",
+      valor: 150000,
+      cifras: 2,
+      afiche: "img/afiche-navidad.jpg",
+      destacado: true,
+      juegos: [
+        {
+          titulo: "Segundo anticipado",
+          loteria: "Lotería de Medellín",
+          fecha: "2026-12-04", hora: "22:30",
+          premios: [
+            { detalle: "Con las 2 últimas cifras", valor: 500000 }
+          ]
+        },
+        {
+          titulo: "Premio mayor",
+          loteria: "Lotería de Bogotá",
+          fecha: "2026-12-17", hora: "22:30",
+          total: 8000000,
+          premios: [
+            { detalle: "Con las 2 últimas cifras",   valor: 6000000 },
+            { detalle: "Con las 2 primeras cifras",  valor: 1000000 },
+            { detalle: "Con las 2 cifras del medio", valor: 1000000 }
+          ]
+        }
+      ],
+      condiciones: [
+        "Para el segundo anticipado, el número debe tener mínimo $ 100.000 cancelados.",
+        "Si el número no se ha pagado, no participa."
+      ]
+    },
+    {
+      id: "bendecidos",
+      nombre: "Nuestros Bendecidos",
+      etiqueta: "Especial de Navidad",
+      valor: 7000,
+      cifras: 2,
+      juegos: [
+        {
+          loteria: "",                 // escribe aquí la lotería, ej. "Lotería de Medellín"
+          fecha: "", hora: "22:30",    // y la fecha, ej. "2026-12-04"
+          premios: [
+            { detalle: "Con las 2 últimas cifras",   valor: 350000 },
+            { detalle: "Con las 2 primeras cifras",  valor: 100000 },
+            { detalle: "Con las 2 cifras del medio", valor: 50000 }
+          ]
+        }
+      ]
+    }
+  ],
 
   /* ---------- RESULTADOS Y GANADORES ----------
      El más reciente primero. "comprobante" es opcional: una imagen dentro de la carpeta img/.
