@@ -9,7 +9,7 @@ Página web de La Manada W.
 | Tachar o liberar números                              | **`panel.html`** (o `numeros.js` a mano) |
 | Sorteos: nombre, valor, lotería, fecha, premios, condiciones | `datos.js` → `sorteos` |
 | Resultados y ganadores                                | `datos.js` → `resultados`   |
-| WhatsApp e Instagram                                  | `datos.js`                  |
+| WhatsApp, grupo de WhatsApp e Instagram               | `datos.js`                  |
 
 No hace falta tocar `index.html`.
 

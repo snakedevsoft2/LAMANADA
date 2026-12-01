@@ -12,6 +12,9 @@ window.MANADA = {
   // Usuario de Instagram (sin @)
   instagram: "la_manadaw",
 
+  // Enlace del grupo / comunidad de WhatsApp (botón «Únete a La Manada W» y pie de página)
+  grupo: "https://chat.whatsapp.com/IyM7jWbc9SIJRteQyZae2r",
+
   /* ---------- SORTEOS ACTIVOS ----------
      Cada sorteo tiene su propia tabla de números. El primero es el que se ve al entrar.
      Para agregar otro, copia un bloque { ... } completo y cámbiale el "id" y los datos.
